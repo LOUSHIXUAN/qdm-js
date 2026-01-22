@@ -1,23 +1,19 @@
 $(function () {
 
-    var lastScrollTop = 0;
-    var delta = 5;
+    var showOffset = 200;   // 滑超過 200px 才顯示
     var navbar = $('.navbar-inner');
-    var navbarHeight = navbar.outerHeight();
+
+    // 預設先隱藏
+    navbar.removeClass('nav-show');
 
     $(window).on('scroll', function () {
-        var st = $(this).scrollTop();
+        var scrollTop = $(this).scrollTop();
 
-        if (Math.abs(lastScrollTop - st) <= delta) return;
-
-        if (st > 100) {
-    navbar.addClass('nav-show');
-} else {
-    navbar.removeClass('nav-show');
-}
-
-        lastScrollTop = st;
+        if (scrollTop >= showOffset) {
+            navbar.addClass('nav-show');
+        } else {
+            navbar.removeClass('nav-show');
+        }
     });
 
 });
-

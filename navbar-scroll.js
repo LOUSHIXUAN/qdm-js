@@ -10,17 +10,14 @@ $(function () {
 
         if (Math.abs(lastScrollTop - st) <= delta) return;
 
-        if (st > lastScrollTop && st > navbarHeight) {
-            // 向下滑 → 顯示導覽列
-            navbar.addClass('nav-show');
-        } else {
-            // 向上滑 → 隱藏導覽列
-            if (st <= 10) {
-                navbar.removeClass('nav-show');
-            }
-        }
+        if (st > 100) {
+    navbar.addClass('nav-show');
+} else {
+    navbar.removeClass('nav-show');
+}
 
         lastScrollTop = st;
     });
 
 });
+
